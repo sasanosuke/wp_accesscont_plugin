@@ -32,3 +32,9 @@ jobs:
             echo "Site-specific data found in public distribution"
             exit 1
           fi
+      - name: Distribution ZIP consistency
+        shell: bash
+        run: |
+          unzip -t dist/wp-access-control-notice-1.2.0.zip
+          cmp -s wp-access-control-notice/wp-access-control-notice.php <(unzip -p dist/wp-access-control-notice-1.2.0.zip wp-access-control-notice/wp-access-control-notice.php)
+          cmp -s wp-access-control-notice/readme.txt <(unzip -p dist/wp-access-control-notice-1.2.0.zip wp-access-control-notice/readme.txt)

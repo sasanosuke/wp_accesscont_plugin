@@ -30,7 +30,7 @@ WordPressの公開画面を、用途に合わせた案内ページへ切り替�
 
 ## インストール
 
-1. `wp-access-control-notice/` フォルダを `wp-content/plugins/` に配置するか、Release ZIPからプラグインをインストールします。
+1. [インストール用ZIP](dist/wp-access-control-notice-1.2.0.zip) をダウンロードし、WordPressの「プラグイン → 新規追加 → アップロード」から導入します。または `wp-access-control-notice/` フォルダを `wp-content/plugins/` に配置します。
 2. WordPressの「プラグイン」で **WP Access Control Notice** を有効化します。
 3. 「設定 → サイト公開制御」でモード、表示対象、メッセージを設定します。
 4. 未ログイン者の表示はシークレットウィンドウで、HTTPステータスは開発者ツールなどで確認します。
@@ -61,6 +61,10 @@ php tests/smoke.php
 ```
 
 テストはPHP単体によるスモークテストです。実際のWordPress・CDN・キャッシュとの統合動作は環境ごとに検証が必要です。
+
+## English quick start
+
+Download the [installable ZIP](dist/wp-access-control-notice-1.2.0.zip) and upload it under **Plugins → Add New → Upload Plugin**. New installations are disabled by default. Configure visibility and HTTP status under **Settings → サイト公開制御**. This is a display notice, **not a secure authentication layer**. Deactivate older versions before migrating; existing saved options are automatically imported where available.
 
 ## License
 
